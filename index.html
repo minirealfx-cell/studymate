@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b16">
+<title>StudyMate — GCSE Study Hub</title>
+<style>
+:root{--bg:#080b16;--panel:#11182b;--panel2:#17213a;--line:#293654;--text:#f4f6ff;--muted:#a2aecb;--purple:#a58aff;--cyan:#62ddeb;--green:#70e4b5;--pink:#ff83aa;--yellow:#ffd47a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -8%,#30235b 0,transparent 36%),radial-gradient(ellipse at 100% 5%,#12384a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1320px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:-.6px}.logo{height:42px;width:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#080b16;font-weight:950;box-shadow:0 8px 30px #8b6cff55}.tag{border:1px solid var(--line);background:#121a2c;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px;line-height:1.05;margin:0 0 8px}.gradient{background:linear-gradient(90deg,#c1aaff,#65e5ed);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0;max-width:680px}.today{color:var(--cyan);font-size:13px;font-weight:700}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.nav button,.btn{border:1px solid var(--line);background:#17213a;color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700}.nav button.active{background:linear-gradient(110deg,#58469b,#176071);border-color:#8071c9}.btn.primary{background:linear-gradient(100deg,#9a7aff,#57d9e7);border:0;color:#080b16}.btn.soft{background:transparent}.btn.danger{color:var(--pink)}button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{grid-column:span 4;background:linear-gradient(145deg,#151e33f2,#101729f2);border:1px solid var(--line);border-radius:19px;padding:18px;min-width:0;box-shadow:0 12px 38px #0002}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;margin-bottom:7px}.big{font-size:30px;font-weight:850;letter-spacing:-1px}.small{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.bar{height:8px;background:#27314c;border-radius:99px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:99px}
+.field{width:100%;min-width:0;background:#0b1120;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none}.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a58aff20}textarea.field{resize:vertical;min-height:100px}.formrow{display:flex;gap:8px;align-items:center}.list{display:grid;gap:8px}.item{background:#0c1426;border:1px solid #25314d;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}.item .grow{flex:1;min-width:0}.item.done .grow{text-decoration:line-through;color:#7f8ba9}.check{accent-color:var(--purple);width:17px;height:17px}.x{border:0;background:transparent;color:#8e9ab7;font-size:18px;padding:2px 6px}.empty{padding:18px;border:1px dashed #35415e;border-radius:12px;color:#8995b2;text-align:center}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.subject{border:1px solid var(--line);background:#10182b;border-radius:14px;padding:13px;text-align:left;color:var(--text)}.subject strong{display:block}.subject small{color:var(--muted)}.subject:hover{border-color:var(--purple)}
+.timer{text-align:center}.clock{font-size:52px;font-weight:900;letter-spacing:-2px;color:var(--cyan);font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.center{justify-content:center}
+.quizbox{background:linear-gradient(135deg,#211d43,#122d40);border:1px solid #514c7b;border-radius:15px;padding:18px}.answers{display:grid;gap:8px;margin-top:14px}.answer{text-align:left;background:#10182b;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:11px}.answer.correct{border-color:var(--green);background:#12382f}.answer.wrong{border-color:var(--pink);background:#3b1e30}
+.flash{background:linear-gradient(135deg,#29224c,#133348);border:1px solid #4a4b79;border-radius:16px;min-height:145px;display:grid;place-items:center;text-align:center;padding:20px;font-size:20px;font-weight:750;cursor:pointer}
+.tip{padding:13px;border-radius:13px;background:#111c31;border:1px solid #293a58}.tip b{color:var(--cyan)}.pill{font-size:11px;border:1px solid #394565;color:#c2cbea;padding:3px 8px;border-radius:999px}
+.section{display:none}.section.active{display:block}.subject-detail{background:#0d1528;border:1px solid var(--line);border-radius:13px;padding:14px}.grade{font-size:22px;font-weight:850;color:var(--cyan)}
+footer{text-align:center;color:#73809f;font-size:12px;padding:28px 0 12px}
+@media(max-width:850px){.card{grid-column:span 6}.span8,.span6{grid-column:span 12}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{padding:14px}.hero{display:block}.today{display:block;margin-top:12px}.card{grid-column:span 12}.formrow{flex-direction:column;align-items:stretch}.subject-grid{grid-template-columns:1fr 1fr}.nav{gap:6px}.nav button{padding:8px 10px;font-size:13px}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><div class="logo">S</div>StudyMate <span class="pill">GCSE EDITION</span></div><div class="tag">✦ YOUR PERSONAL STUDY SPACE</div></header>
+<div class="hero"><div><h1>Build your future<br><span class="gradient">one session at a time</span></h1><p>Your GCSE command centre — plan revision, practise questions, make flashcards, track your progress and build confidence.</p></div><div class="today" id="today"></div></div>
+<nav class="nav" id="nav">
+<button class="active" data-tab="home">⌂ Dashboard</button><button data-tab="subjects">▤ GCSE subjects</button><button data-tab="materials">📚 Study materials</button><button data-tab="sats">✏️ SATs practice</button><button data-tab="papers">▤ Paper generator</button><button data-tab="planner">▦ Revision planner</button><button data-tab="practice">✦ Practice quiz</button><button data-tab="flashcards">▧ Flashcards</button><button data-tab="tips">◎ GCSE tips</button><button data-tab="boundaries">▥ Grade boundaries</button><button data-tab="notes">✎ Notes</button>
+</nav>
+<section class="section active" id="home"><div class="grid">
+<div class="card span6"><div class="eyebrow">Your study progress</div><div class="row"><div class="big"><span id="done">0</span><span class="small"> / <span id="total">0</span> tasks</span></div><span class="pill" id="percent">0% complete</span></div><div class="bar"><span id="progress" style="width:0%"></span></div><p class="small" id="progressMsg">Add your first revision task to begin</p></div>
+<div class="card"><div class="eyebrow">Focus sessions</div><div class="big" id="sessions">0</div><p class="small">Completed in this browser</p></div>
+<div class="card"><div class="eyebrow">Tasks due</div><div class="big" id="remaining">0</div><p class="small">Still to complete</p></div>
+<div class="card span8"><div class="row"><h2>Today’s revision checklist</h2><span class="pill">YOUR PLAN</span></div><form class="formrow" id="taskForm"><input class="field" id="taskInput" maxlength="100" placeholder="e.g. Biology — revise cell structure" required><button class="btn primary">+ Add task</button></form><div class="list" id="taskList" style="margin-top:12px"></div></div>
+<div class="card timer"><h2>Focus timer</h2><div class="clock" id="clock">25:00</div><p class="small" id="timerLabel">Focus session · 25 minutes</p><div class="actions center"><button class="btn primary" id="start">Start</button><button class="btn" id="reset">Reset</button></div><div class="actions center"><button class="btn soft" data-min="25">25 min</button><button class="btn soft" data-min="5">5 min break</button><button class="btn soft" data-min="15">15 min</button></div></div>
+<div class="card span6"><h2>Quick GCSE reminder</h2><div class="tip"><b>Active recall beats rereading</b><p class="muted">Read a small section, close the book and write down everything you can remember. Check your notes and fill the gaps.</p></div><div class="actions"><button class="btn" onclick="go('tips')">More revision tips →</button><button class="btn" onclick="go('practice')">Try a quiz →</button></div></div>
+<div class="card span6"><h2>Upcoming exam countdown</h2><p class="small">Add an exam date to see how long you have left</p><div class="formrow" style="margin-top:10px"><input class="field" id="examName" placeholder="Subject / paper"><input class="field" id="examDate" type="date"></div><div class="actions"><button class="btn primary" id="addExam">Add exam</button></div><div class="list" id="examList" style="margin-top:10px"></div></div>
+</div></section>
+<section class="section" id="subjects"><div class="grid"><div class="card span12"><h2>GCSE subject hub</h2><p class="muted">Choose a subject to see a starter topic checklist and revision advice. These are general GCSE topics — your exact exam board and specification may differ.</p><div class="subject-grid" id="subjectGrid" style="margin-top:15px"></div></div><div class="card span12" id="subjectPanel"><div class="empty">Choose a subject above to open its revision hub</div></div></div></section>
+<section class="section" id="planner"><div class="grid"><div class="card span6"><h2>Build a revision session</h2><form id="planForm" class="stack"><input class="field" id="planSubject" placeholder="Subject e.g. Chemistry" required><input class="field" id="planTopic" placeholder="Topic e.g. Atomic structure" required><input class="field" id="planWhen" type="date"><select class="field" id="planLength"><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><button class="btn primary">Add to revision plan</button></form></div><div class="card span6"><h2>My revision plan</h2><div id="planList" class="list"></div></div><div class="card span12"><h2>A simple weekly revision routine</h2><div class="subject-grid"><div class="tip"><b>Monday</b><p class="muted">Review class notes and make a short topic summary.</p></div><div class="tip"><b>Tuesday</b><p class="muted">Practise maths problems and check each method.</p></div><div class="tip"><b>Wednesday</b><p class="muted">Use flashcards for science keywords and definitions.</p></div><div class="tip"><b>Thursday</b><p class="muted">Answer an English question and plan your evidence.</p></div><div class="tip"><b>Friday</b><p class="muted">Try a short timed set of exam-style questions.</p></div><div class="tip"><b>Weekend</b><p class="muted">Review difficult topics, then take proper breaks.</p></div></div><p class="small" style="margin-top:12px">Adjust this around school, rest, activities and the subjects you need to work on.</p></div></div></section>
+<section class="section" id="practice"><div class="grid"><div class="card span8"><div class="row"><h2>GCSE quick-fire quiz</h2><span class="pill" id="quizSubject">Mixed subjects</span></div><p class="small">Choose an answer to get instant feedback. These are starter questions, not official exam questions.</p><div class="quizbox" style="margin-top:14px"><div class="eyebrow" id="qNumber">QUESTION 1</div><h2 id="question" style="font-size:20px">Loading question…</h2><div class="answers" id="answers"></div><p id="feedback" style="margin-top:12px;font-weight:700"></p></div><div class="actions"><button class="btn" id="nextQ">Next question →</button><button class="btn soft" id="resetQuiz">Reset score</button></div></div><div class="card"><div class="eyebrow">Quiz score</div><div class="big"><span id="score">0</span> <span class="small">correct</span></div><p class="small" id="attempts">0 answered</p><div class="bar"><span id="quizBar" style="width:0%"></span></div><p class="small">Read the explanation after each answer and revisit anything you missed.</p></div></div></section>
+<section class="section" id="flashcards"><div class="grid"><div class="card span6"><h2>Revision flashcards</h2><p class="small">Tap the card to reveal the answer. Use your own cards too.</p><div class="flash" id="flash" tabindex="0" role="button" style="margin-top:14px">What is the function of the nucleus?</div><div class="actions"><button class="btn" id="prev">← Previous</button><button class="btn primary" id="flip">Flip card</button><button class="btn" id="next">Next →</button></div><p class="small" id="flashCount" style="margin-top:10px"></p></div><div class="card span6"><h2>Create your own flashcard</h2><form id="cardForm" class="stack"><input class="field" id="cardQ" placeholder="Question / front" required><textarea class="field" id="cardA" placeholder="Answer / back" required></textarea><button class="btn primary">Save flashcard</button></form><div class="list" id="customCards" style="margin-top:12px"></div></div></div></section>
+<section class="section" id="tips"><div class="grid"><div class="card span12"><h2>GCSE revision playbook</h2><p class="muted">Useful habits and exam techniques you can apply across many GCSE subjects.</p><div class="subject-grid" style="margin-top:14px">
+<div class="tip"><b>1 · Start with the specification</b><p class="muted">Use your exam board’s topic list as a checklist. Mark what you know, partly know and need to learn.</p></div>
+<div class="tip"><b>2 · Practise active recall</b><p class="muted">Close your notes and retrieve the facts from memory. Check and correct your answer afterwards.</p></div>
+<div class="tip"><b>3 · Space out revision</b><p class="muted">Return to topics over several days and weeks instead of trying to learn everything in one sitting.</p></div>
+<div class="tip"><b>4 · Use past papers wisely</b><p class="muted">Try questions after learning a topic. Mark with the official mark scheme and learn why marks were missed.</p></div>
+<div class="tip"><b>5 · Learn command words</b><p class="muted">Notice whether a question says describe, explain, compare, evaluate, calculate or justify.</p></div>
+<div class="tip"><b>6 · Show your working</b><p class="muted">In maths and science, write down your method and include units where needed.</p></div>
+<div class="tip"><b>7 · Improve one thing</b><p class="muted">Keep an error log: question, mistake, correct method and what you will do next time.</p></div>
+<div class="tip"><b>8 · Protect your focus</b><p class="muted">Put distractions away, choose one clear task and take a short break between sessions.</p></div>
+<div class="tip"><b>9 · Sleep and breaks matter</b><p class="muted">A realistic routine with rest is more useful than exhausting yourself with endless revision.</p></div>
+</div></div>
+<div class="card span6"><h2>English Language tips</h2><ul class="muted"><li>Read the question carefully and identify exactly what it asks.</li><li>Use short, relevant quotations and explain their effect.</li><li>For creative writing, plan a clear structure before you begin.</li><li>Leave time to check spelling, punctuation and paragraphing.</li></ul></div>
+<div class="card span6"><h2>Maths tips</h2><ul class="muted"><li>Write each step so you can spot where a method went wrong.</li><li>Practise topics little and often, not just the easy questions.</li><li>Learn when to use a calculator and when to show a method.</li><li>Check whether your answer is sensible and include units.</li></ul></div>
+<div class="card span6"><h2>Science tips</h2><ul class="muted"><li>Learn key terms precisely and practise using them in explanations.</li><li>Practise required practicals: method, variables, safety and conclusions.</li><li>Learn equations and practise rearranging them where required.</li><li>Explain cause and effect rather than listing disconnected facts.</li></ul></div>
+<div class="card span6"><h2>History and Geography tips</h2><ul class="muted"><li>Build timelines and cause/consequence links for History.</li><li>Use specific evidence and explain why it supports your point.</li><li>For Geography, practise case-study facts and map or data skills.</li><li>For longer answers, organise points into a clear argument.</li></ul></div>
+<div class="card span12"><h2>Exam question checklist</h2><div class="subject-grid"><div class="tip"><b>Before answering</b><p class="muted">Underline the command word and key topic. Check the marks available.</p></div><div class="tip"><b>While answering</b><p class="muted">Make each point relevant. Add evidence, working or explanation where needed.</p></div><div class="tip"><b>After answering</b><p class="muted">Check you answered every part and use remaining time to review.</p></div></div></div></div></section>
+<section class="section" id="boundaries"><div class="grid">
+<div class="card span12"><h2>Grade boundary calculator</h2><p class="muted">Enter the official boundaries from your exam board and paper. Boundaries change by subject, tier, paper and exam series, so StudyMate does not pretend one set of numbers applies to everyone.</p></div>
+<div class="card span6"><h2>Set up your paper</h2><div class="stack">
+<label class="small">Exam board<select class="field" id="boundaryBoard"><option>AQA</option><option>Pearson Edexcel</option><option>OCR</option><option>WJEC</option><option>CCEA</option><option>Other</option></select></label>
+<label class="small">Subject<input class="field" id="boundarySubject" placeholder="e.g. GCSE Biology"></label>
+<label class="small">Exam series<input class="field" id="boundarySeries" placeholder="e.g. June 2026"></label>
+<label class="small">Maximum marks<input class="field" id="maxMarks" type="number" min="1" placeholder="e.g. 100"></label>
+<label class="small">Your practice mark<input class="field" id="yourMarks" type="number" min="0" placeholder="e.g. 62"></label>
+</div></div>
+<div class="card span6"><h2>Enter official grade boundaries</h2><p class="small">Use the boundary marks published for the exact paper or qualification. Leave a grade blank if it does not apply.</p><div class="subject-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">
+<label class="small">Grade 9<input class="field boundary-input" id="b9" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 8<input class="field boundary-input" id="b8" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 7<input class="field boundary-input" id="b7" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 6<input class="field boundary-input" id="b6" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 5<input class="field boundary-input" id="b5" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 4<input class="field boundary-input" id="b4" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 3<input class="field boundary-input" id="b3" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 2<input class="field boundary-input" id="b2" type="number" min="0" placeholder="Min marks"></label>
+<label class="small">Grade 1<input class="field boundary-input" id="b1" type="number" min="0" placeholder="Min marks"></label>
+</div><div class="actions"><button class="btn primary" id="calculateBoundary">Calculate grade</button><button class="btn" id="saveBoundary">Save boundaries</button></div></div>
+<div class="card span12"><div class="eyebrow">Your result</div><div class="row"><div><div class="big" id="boundaryGrade">—</div><p class="small" id="boundaryMessage">Enter your mark and official boundaries to calculate an estimate.</p></div><span class="pill" id="boundaryPercent">No result yet</span></div><div class="bar"><span id="boundaryBar" style="width:0%"></span></div><p class="small">This is a comparison against the boundaries you entered, not an official grade or guarantee of your final result. For qualifications with multiple papers, use the overall qualification mark and boundaries where available.</p></div>
+<div class="card span12"><h2>Saved boundary sets</h2><div id="boundaryList" class="list"><div class="empty">No saved boundary sets yet</div></div></div>
+<div class="card span12"><h2>Where to get accurate boundaries</h2><p class="muted">Look for the grade-boundary document on your exam board’s official website. Match the qualification, subject, tier, paper or qualification total, and exam series exactly. Your teacher can help confirm which table applies.</p></div>
+</div></section>
+<section class="section" id="notes"><div class="grid"><div class="card span8"><h2>My revision notebook</h2><p class="small">Write summaries, tricky facts, questions to ask your teacher or topics to revisit.</p><textarea class="field" id="notesText" style="min-height:280px;margin-top:12px" placeholder="Subject:&#10;Topic:&#10;Key facts:&#10;What I need to practise:"></textarea><div class="actions"><button class="btn primary" id="saveNotes">Save notes</button><span class="small" id="noteStatus"></span></div></div><div class="card"><h2>Grade goal tracker</h2><p class="small">Set a personal target for each subject. This is for tracking your own goals, not predicting results.</p><form id="goalForm" class="stack" style="margin-top:12px"><input class="field" id="goalSubject" placeholder="Subject" required><select class="field" id="goalGrade"><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option><option>U</option></select><button class="btn primary">Add goal</button></form><div class="list" id="goalList" style="margin-top:12px"></div></div></div></section>
+<footer>StudyMate GCSE Edition · Your pace, your progress · Your data stays in this browser on this device</footer>
+</div>
+
+<section class="section" id="materials">
+<div class="hero"><div><div class="eyebrow">Learn it properly</div><h1>Study <span class="gradient">materials</span></h1><p>Quick revision guides, key facts and exam reminders for core GCSE subjects</p></div></div>
+<div class="card span12">
+<h2>Revision guide library</h2>
+<div class="formrow"><select class="field" id="materialSubject"><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English Language</option><option>History</option><option>Geography</option><option>Computer Science</option><option>English Literature</option><option>Religious Studies</option><option>Business</option><option>French / Spanish</option></select><button class="btn primary" id="loadMaterial">Open guide</button></div>
+<div id="materialContent" class="stack" style="margin-top:16px"></div>
+</div>
+<div class="card span12"><h2>How to revise effectively</h2><div class="grid">
+<div class="card span4"><strong>1 · Active recall</strong><p class="muted">Close your notes and write everything you remember. Then check what you missed.</p></div>
+<div class="card span4"><strong>2 · Spaced practice</strong><p class="muted">Return to a topic tomorrow, in a few days, and again next week.</p></div>
+<div class="card span4"><strong>3 · Exam questions</strong><p class="muted">Practise applying knowledge and explain why each mark is earned.</p></div>
+</div></div>
+</section>
+
+<section class="section" id="sats">
+<div class="hero"><div><div class="eyebrow">Key Stage 2</div><h1>SATs <span class="gradient">practice</span></h1><p>Year 6 maths and English practice with explanations and mini tests</p></div></div>
+<div class="grid">
+<div class="card span6"><h2>SATs maths mini test</h2><p class="muted">Fractions, arithmetic, percentages, area and reasoning</p><div id="satsMathQuestion" class="quizbox"></div><div id="satsMathAnswers" class="answers"></div><p id="satsMathFeedback" class="muted"></p><div class="actions"><button class="btn primary" id="satsMathNext">Next question</button><button class="btn soft" id="satsMathReset">Restart</button></div><div class="small" id="satsMathScore">0 correct</div></div>
+<div class="card span6"><h2>English skills</h2><div class="stack"><div class="item"><div class="grow"><strong>Reading comprehension</strong><div class="small">Find evidence, infer meaning and explain vocabulary</div></div></div><div class="item"><div class="grow"><strong>Grammar and punctuation</strong><div class="small">Word classes, clauses, commas and apostrophes</div></div></div><div class="item"><div class="grow"><strong>Writing</strong><div class="small">Plan clearly, vary sentence structure and check spelling</div></div></div></div><h3>Quick English question</h3><p id="satsEnglishQ"></p><textarea id="satsEnglishA" class="field" placeholder="Write your answer here"></textarea><p class="small">Example answer: “The path was narrow and silent” suggests the character is isolated and unsure what lies ahead.</p></div>
+<div class="card span12"><h2>SATs revision checklist</h2><div class="grid"><div class="card span6"><strong>Maths</strong><p class="muted">□ Four operations · □ Fractions · □ Decimals · □ Percentages · □ Ratio · □ Measurement · □ Geometry · □ Statistics · □ Multi-step problems</p></div><div class="card span6"><strong>English</strong><p class="muted">□ Retrieval · □ Inference · □ Vocabulary · □ Summarising · □ Grammar · □ Punctuation · □ Spelling · □ Writing for purpose</p></div></div></div>
+</div>
+</section>
+
+<section class="section" id="papers">
+<div class="hero"><div><div class="eyebrow">Write it like an exam</div><h1>Practice paper <span class="gradient">generator</span></h1><p>Create a fresh printable practice paper with answer spaces and a separate mark scheme</p></div></div>
+<div class="grid">
+<div class="card span4"><h2>Build your paper</h2><label class="small">Level</label><select id="paperLevel" class="field"><option value="gcse">GCSE</option><option value="sats">KS2 SATs</option></select><label class="small">Subject</label><select id="paperSubject" class="field"><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English Language</option><option>History</option><option>Geography</option><option>Computer Science</option><option>English Literature</option><option>Religious Studies</option><option>Business</option><option>French / Spanish</option></select><label class="small">Number of questions</label><select id="paperCount" class="field"><option>5</option><option selected>10</option><option>15</option><option>20</option></select><label class="small">Paper title</label><input id="paperTitle" class="field" value="StudyMate practice paper"><button class="btn primary" id="generatePaper" style="margin-top:12px;width:100%">Generate paper</button></div>
+<div class="card span8"><div class="row"><h2>Your paper</h2><div class="actions"><button class="btn" id="printPaper">Print / save PDF</button><button class="btn soft" id="showMarkScheme">Show mark scheme</button></div></div><div id="paperOutput" class="stack"><div class="empty">Choose your options and generate a paper</div></div><div id="markScheme" class="stack" style="display:none;margin-top:14px"></div></div>
+</div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id),KEY='studymate_v2_';
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}},write=(k,v)=>localStorage.setItem(KEY+k,JSON.stringify(v));
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function go(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));window.go=go;
+let tasks=read('tasks',[]),plans=read('plans',[]),exams=read('exams',[]),sessions=read('sessions',0),goals=read('goals',[]),custom=read('custom',[]);
+function renderTasks(){let box=$('taskList');box.innerHTML='';if(!tasks.length)box.innerHTML='<div class="empty">No tasks yet — add one above</div>';tasks.forEach((t,i)=>{let el=document.createElement('div');el.className='item'+(t.done?' done':'');let c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;write('tasks',tasks);renderTasks()};let name=document.createElement('div');name.className='grow';name.textContent=t.name;let del=document.createElement('button');del.className='x';del.textContent='×';del.onclick=()=>{tasks.splice(i,1);write('tasks',tasks);renderTasks()};el.append(c,name,del);box.append(el)});let done=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(done/tasks.length*100):0;$('done').textContent=done;$('total').textContent=tasks.length;$('remaining').textContent=tasks.length-done;$('percent').textContent=p+'% complete';$('progress').style.width=p+'%';$('progressMsg').textContent=tasks.length?(p===100?'All tasks complete — excellent work':p+'% done — keep going'):'Add your first revision task to begin'}
+$('taskForm').onsubmit=e=>{e.preventDefault();let v=$('taskInput').value.trim();if(v){tasks.push({name:v,done:false});write('tasks',tasks);$('taskInput').value='';renderTasks()}};renderTasks();
+function renderPlans(){let box=$('planList');box.innerHTML='';if(!plans.length)box.innerHTML='<div class="empty">Your revision sessions will appear here</div>';plans.forEach((p,i)=>{let el=document.createElement('div');el.className='item';let g=document.createElement('div');g.className='grow';g.innerHTML='<strong></strong><div class="small"></div>';g.children[0].textContent=p.subject+' — '+p.topic;g.children[1].textContent=(p.date||'Date not set')+' · '+p.length+' min';let d=document.createElement('button');d.className='x';d.textContent='×';d.onclick=()=>{plans.splice(i,1);write('plans',plans);renderPlans()};el.append(g,d);box.append(el)})}
+$('planForm').onsubmit=e=>{e.preventDefault();plans.push({subject:$('planSubject').value.trim(),topic:$('planTopic').value.trim(),date:$('planWhen').value,length:$('planLength').value});write('plans',plans);e.target.reset();renderPlans()};renderPlans();
+function renderExams(){let box=$('examList');box.innerHTML='';if(!exams.length)box.innerHTML='<div class="empty">No exam dates added</div>';exams.forEach((x,i)=>{let days=Math.ceil((new Date(x.date+'T00:00:00')-new Date(new Date().toDateString()))/86400000);let el=document.createElement('div');el.className='item';let g=document.createElement('div');g.className='grow';let b=document.createElement('strong');b.textContent=x.name;let sm=document.createElement('div');sm.className='small';sm.textContent=days<0?'Date has passed':days===0?'Today':days+' days to go';g.append(b,sm);let d=document.createElement('button');d.className='x';d.textContent='×';d.onclick=()=>{exams.splice(i,1);write('exams',exams);renderExams()};el.append(g,d);box.append(el)})}
+$('addExam').onclick=()=>{let n=$('examName').value.trim(),d=$('examDate').value;if(!n||!d)return alert('Add an exam name and date');exams.push({name:n,date:d});write('exams',exams);$('examName').value='';$('examDate').value='';renderExams()};renderExams();
+let minutes=25,left=1500,timer=null;function clock(){$('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}function stop(){if(timer)clearInterval(timer);timer=null;$('start').textContent='Start'}function setTimer(m){stop();minutes=m;left=m*60;$('timerLabel').textContent=(m===5?'Break':'Focus session')+' · '+m+' minutes';clock()}$('start').onclick=()=>{if(timer){stop();return}$('start').textContent='Pause';timer=setInterval(()=>{left--;clock();if(left<=0){stop();if(minutes!==5){sessions++;write('sessions',sessions)}$('sessions').textContent=sessions;$('timerLabel').textContent='Session complete — take a short break'}},1000)};$('reset').onclick=()=>setTimer(minutes);document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>setTimer(+b.dataset.min));$('sessions').textContent=sessions;clock();
+const subjectData={
+'English Language':['Reading comprehension','Language analysis','Structure and perspective','Evaluation','Transactional writing','Creative writing'],
+'English Literature':['Shakespeare','19th-century novel','Modern text','Poetry anthology','Unseen poetry','Themes and character'],
+'Mathematics':['Number','Algebra','Ratio and proportion','Geometry and measures','Probability','Statistics'],
+'Biology':['Cell biology','Organisation','Infection and response','Bioenergetics','Homeostasis','Inheritance and evolution','Ecology'],
+'Chemistry':['Atomic structure','Bonding','Quantitative chemistry','Chemical changes','Energy changes','Rates and equilibrium','Organic chemistry','Chemical analysis'],
+'Physics':['Energy','Electricity','Particle model','Atomic structure','Forces','Waves','Magnetism and electromagnetism'],
+'History':['Medicine through time','Elizabethan England','Conflict and tension','Germany','The Cold War','Your chosen depth study'],
+'Geography':['Natural hazards','Living world','Physical landscapes','Urban issues','Changing economic world','Resource management','Fieldwork'],
+'Computer Science':['Systems architecture','Memory and storage','Networks','Cyber security','Algorithms','Programming','Data representation'],
+'Religious Studies':['Beliefs and teachings','Practices','Religion and life','Peace and conflict','Crime and punishment','Human rights'],
+'Business':['Business in the real world','Influences on business','Business operations','Human resources','Marketing','Finance'],
+'French / Spanish':['Vocabulary','Grammar','Tenses','Listening','Speaking','Reading','Writing']
+};
+let activeSubject='';
+function showSubject(s){activeSubject=s;let panel=$('subjectPanel');panel.innerHTML='';let h=document.createElement('h2');h.textContent=s+' revision hub';let p=document.createElement('p');p.className='small';p.textContent='Tick topics as you revise them. Check your own exam-board specification for the exact content.';let list=document.createElement('div');list.className='list';list.style.marginTop='12px';let checked=read('topics_'+s,[]);subjectData[s].forEach(topic=>{let el=document.createElement('label');el.className='item';let c=document.createElement('input');c.type='checkbox';c.className='check';c.checked=checked.includes(topic);let txt=document.createElement('span');txt.className='grow';txt.textContent=topic;c.onchange=()=>{checked=c.checked?[...checked,topic]:checked.filter(x=>x!==topic);write('topics_'+s,checked)};el.append(c,txt);list.append(el)});panel.append(h,p,list)}
+let sg=$('subjectGrid');Object.keys(subjectData).forEach(s=>{let b=document.createElement('button');b.className='subject';let strong=document.createElement('strong');strong.textContent=s;let small=document.createElement('small');small.textContent=subjectData[s].length+' starter topic areas';b.append(strong,small);b.onclick=()=>showSubject(s);sg.append(b)});
+const questions=[
+['Maths','Solve: 3x + 5 = 20',['x = 5','x = 15','x = 25','x = 3'],0,'Subtract 5 to get 3x = 15, then divide by 3.'],
+['Biology','Which part of a cell controls its activities?',['Cell membrane','Nucleus','Cytoplasm','Ribosome'],1,'The nucleus contains genetic material and controls the cell’s activities.'],
+['Chemistry','What is the chemical symbol for sodium?',['S','So','Na','N'],2,'Sodium’s symbol is Na, from the Latin name natrium.'],
+['Physics','What is the unit of force?',['Joule','Watt','Newton','Volt'],2,'Force is measured in newtons (N).'],
+['English','Which technique compares two things using “like” or “as”?',['Metaphor','Simile','Personification','Alliteration'],1,'A simile makes a comparison using “like” or “as”.'],
+['Geography','What is the wearing away of rock by moving material called?',['Deposition','Erosion','Condensation','Precipitation'],1,'Erosion is the wearing away and transport of material.'],
+['History','What does chronology mean?',['The order events happened','A type of source','A historical opinion','A map key'],0,'Chronology means arranging events in the order they happened.'],
+['Computer Science','How many bits are in one byte?',['2','4','8','16'],2,'One byte contains eight bits.'],
+['Maths','What is 15% of 200?',['15','20','30','45'],2,'10% is 20 and 5% is 10, so 15% is 30.'],
+['Biology','Where does aerobic respiration mainly take place?',['Nucleus','Mitochondria','Cell wall','Vacuole'],1,'Aerobic respiration mainly takes place in mitochondria.'],
+['Maths','Expand 4(2x − 3)',['8x − 3','8x − 12','6x − 12','8x + 12'],1,'Multiply every term inside the bracket by 4.'],
+['Maths','What is the gradient of y = 3x + 7?',['7','3','10','−3'],1,'In y = mx + c, m is the gradient.'],
+['Maths','Write 0.35 as a fraction in its simplest form.',['35/10','7/20','3/5','35/100'],1,'0.35 = 35/100 = 7/20.'],
+['Maths','A triangle has angles 48° and 67°. Find the third angle.',['55°','65°','75°','85°'],1,'Angles in a triangle add to 180°.'],
+['Biology','Which process moves particles from high to low concentration?',['Osmosis','Diffusion','Active transport','Respiration'],1,'Diffusion is the net movement down a concentration gradient.'],
+['Biology','Which blood cells transport oxygen?',['White blood cells','Platelets','Red blood cells','Plasma'],2,'Red blood cells contain haemoglobin, which binds oxygen.'],
+['Biology','What is the role of enzymes?',['Store energy','Speed up reactions','Carry oxygen','Make DNA'],1,'Enzymes are biological catalysts.'],
+['Chemistry','What is the pH of a neutral solution at room temperature?',['0','7','10','14'],1,'A neutral solution has pH 7 at room temperature.'],
+['Chemistry','What is formed when an acid reacts with a metal?',['Salt and hydrogen','Salt and oxygen','Water only','Carbon dioxide'],0,'Acid + metal → salt + hydrogen.'],
+['Chemistry','Which particle has a negative charge?',['Proton','Neutron','Electron','Nucleus'],2,'Electrons have a relative charge of −1.'],
+['Physics','What is the equation linking speed, distance and time?',['speed = distance × time','speed = distance ÷ time','speed = time ÷ distance','speed = force ÷ area'],1,'Speed is distance divided by time.'],
+['Physics','Which energy store increases when an object is lifted?',['Chemical','Gravitational potential','Elastic','Nuclear'],1,'Lifting an object increases its gravitational potential energy.'],
+['Physics','What happens to current in a series circuit?',['It splits','It is the same everywhere','It disappears','It doubles'],1,'There is only one path, so current is the same at every point.'],
+['English','What is pathetic fallacy?',['Weather reflecting mood','A repeated consonant','A comparison using like','A deliberate exaggeration'],0,'Pathetic fallacy gives nature or weather human feelings or reflects a mood.'],
+['English','Which sentence uses a semicolon correctly?',['I was tired; I went to bed.','I; was tired I went to bed.','I was; tired, I went.','I was tired; because I ran.'],0,'A semicolon can join two closely related independent clauses.'],
+['Geography','What is urbanisation?',['Growth in the proportion living in towns and cities','A fall in population','Movement from city to countryside only','A type of rainfall'],0,'Urbanisation is the increasing share of people living in urban areas.'],
+['Geography','What is a drainage basin?',['An area drained by a river and its tributaries','A coastal cliff','A type of glacier','A line of latitude'],0,'A drainage basin is the land area drained by a river system.'],
+['History','What is a primary source?',['A source made at the time being studied','A modern textbook','A later historian’s summary','A revision guide'],0,'A primary source comes from the period being investigated.'],
+['Computer Science','What is the purpose of an algorithm?',['To store files','To give step-by-step instructions to solve a problem','To increase screen brightness','To connect a monitor'],1,'An algorithm is a finite sequence of steps for a task.']
+];let qi=0,score=0,attempts=0,answered=false,quizFinished=false;function finishQuiz(){quizFinished=true;$('qNumber').textContent='QUIZ COMPLETE';$('quizSubject').textContent='Your practice result';$('question').textContent='You finished the mixed GCSE starter quiz';$('answers').innerHTML='';let pct=Math.round(score/questions.length*100);let grade=pct>=90?'9':pct>=80?'8':pct>=70?'7':pct>=60?'6':pct>=50?'5':pct>=40?'4':pct>=30?'3':pct>=20?'2':'1';$('feedback').style.color='var(--cyan)';$('feedback').textContent='Practice score: '+score+' / '+questions.length+' ('+pct+'%). Rough quiz indicator: grade '+grade+'. This is not an official GCSE predicted grade.';$('nextQ').textContent='Try again';$('score').textContent=score;$('attempts').textContent=attempts+' answered';$('quizBar').style.width=pct+'%'}function drawQ(){quizFinished=false;$('nextQ').textContent='Next question →';let q=questions[qi];$('quizSubject').textContent=q[0];$('qNumber').textContent='QUESTION '+(qi+1)+' OF '+questions.length;$('question').textContent=q[1];$('answers').innerHTML='';$('feedback').textContent='';answered=false;q[2].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(answered)return;answered=true;attempts++;if(i===q[3]){score++;b.classList.add('correct');$('feedback').textContent='Correct — '+q[4];$('feedback').style.color='var(--green)'}else{b.classList.add('wrong');$('answers').children[q[3]].classList.add('correct');$('feedback').textContent='Not quite — '+q[4];$('feedback').style.color='var(--yellow)'}$('score').textContent=score;$('attempts').textContent=attempts+' answered';$('quizBar').style.width=(attempts?score/attempts*100:0)+'%'};$('answers').append(b)})}$('nextQ').onclick=()=>{if(quizFinished){score=0;attempts=0;qi=0;$('score').textContent=0;$('attempts').textContent='0 answered';$('quizBar').style.width='0%';drawQ();return}if(!answered){$('feedback').textContent='Choose an answer before moving on';$('feedback').style.color='var(--yellow)';return}if(qi===questions.length-1){finishQuiz();return}qi++;drawQ()};$('resetQuiz').onclick=()=>{score=0;attempts=0;qi=0;$('score').textContent=0;$('attempts').textContent='0 answered';$('quizBar').style.width='0%';drawQ()};drawQ();
+const baseCards=[['What is the function of the nucleus?','It contains genetic material and controls the cell’s activities.'],['What is a prime number?','A whole number greater than 1 with exactly two factors: 1 and itself.'],['What is photosynthesis?','The process plants use to make glucose using light, carbon dioxide and water, releasing oxygen.'],['What is a metaphor?','A comparison that says one thing is another to suggest a similarity.'],['What is the unit of electrical current?','The ampere (A).'],['What does evaluate mean in an exam question?','Reach a supported judgement, considering evidence or strengths and weaknesses.']];let ci=0,flipped=false;function allCards(){return [...baseCards,...custom]}function drawCard(){let arr=allCards();ci=(ci+arr.length)%arr.length;flipped=false;$('flash').textContent=arr[ci][0];$('flashCount').textContent='Card '+(ci+1)+' of '+arr.length}function flip(){flipped=!flipped;$('flash').textContent=allCards()[ci][flipped?1:0]}$('flash').onclick=flip;$('flip').onclick=flip;$('prev').onclick=()=>{ci--;drawCard()};$('next').onclick=()=>{ci++;drawCard()};drawCard();
+function renderCustom(){let box=$('customCards');box.innerHTML='';custom.forEach((c,i)=>{let el=document.createElement('div');el.className='item';let g=document.createElement('div');g.className='grow';g.textContent=c[0];let d=document.createElement('button');d.className='x';d.textContent='×';d.onclick=()=>{custom.splice(i,1);write('custom',custom);renderCustom();drawCard()};el.append(g,d);box.append(el)})}$('cardForm').onsubmit=e=>{e.preventDefault();custom.push([$('cardQ').value.trim(),$('cardA').value.trim()]);write('custom',custom);e.target.reset();renderCustom();drawCard()};renderCustom();
+
+let boundarySets=read('boundarySets',[]);
+function boundaryValues(){let vals={};for(let g=9;g>=1;g--){let raw=$('b'+g).value;if(raw!=='')vals[g]=Number(raw)}return vals}
+function calculateBoundary(){let max=Number($('maxMarks').value),mark=Number($('yourMarks').value),vals=boundaryValues();if(!max||max<1||$('yourMarks').value===''||mark<0||mark>max){$('boundaryMessage').textContent='Enter a valid maximum mark and a practice mark within that range.';return}let entries=Object.entries(vals).map(([g,v])=>[Number(g),v]).sort((a,b)=>b[0]-a[0]);if(!entries.length){$('boundaryMessage').textContent='Enter at least one official grade boundary.';return}let result='Below the lowest entered boundary';for(let [g,v] of entries){if(mark>=v){result='Grade '+g;break}}$('boundaryGrade').textContent=result;$('boundaryPercent').textContent=Math.round(mark/max*100)+'% of available marks';$('boundaryMessage').textContent='Based on '+mark+' / '+max+' marks and the boundaries you entered.';$('boundaryBar').style.width=Math.max(0,Math.min(100,mark/max*100))+'%'}
+$('calculateBoundary').onclick=calculateBoundary;
+$('saveBoundary').onclick=()=>{let subject=$('boundarySubject').value.trim(),max=Number($('maxMarks').value),vals=boundaryValues();if(!subject||!max||!Object.keys(vals).length){alert('Add a subject, maximum marks and at least one boundary');return}boundarySets.push({board:$('boundaryBoard').value,subject,series:$('boundarySeries').value.trim(),max,vals});write('boundarySets',boundarySets);renderBoundarySets()};
+function renderBoundarySets(){let box=$('boundaryList');box.innerHTML='';if(!boundarySets.length){box.innerHTML='<div class="empty">No saved boundary sets yet</div>';return}boundarySets.forEach((s,i)=>{let el=document.createElement('div');el.className='item';let g=document.createElement('div');g.className='grow';let b=document.createElement('strong');b.textContent=s.subject+' · '+s.board;let sm=document.createElement('div');sm.className='small';sm.textContent=(s.series||'Exam series not specified')+' · '+s.max+' maximum marks';g.append(b,sm);let use=document.createElement('button');use.className='btn';use.textContent='Load';use.onclick=()=>{$('boundaryBoard').value=s.board;$('boundarySubject').value=s.subject;$('boundarySeries').value=s.series;$('maxMarks').value=s.max;for(let n=1;n<=9;n++)$('b'+n).value=s.vals[n]??''};let del=document.createElement('button');del.className='x';del.textContent='×';del.onclick=()=>{boundarySets.splice(i,1);write('boundarySets',boundarySets);renderBoundarySets()};el.append(g,use,del);box.append(el)})}
+renderBoundarySets();
+
+$('notesText').value=read('notes','');$('saveNotes').onclick=()=>{write('notes',$('notesText').value);$('noteStatus').textContent='Saved on this device'};
+function renderGoals(){let box=$('goalList');box.innerHTML='';if(!goals.length)box.innerHTML='<div class="empty">Your subject goals appear here</div>';goals.forEach((g,i)=>{let el=document.createElement('div');el.className='item';let tx=document.createElement('div');tx.className='grow';tx.textContent=g.subject;let grade=document.createElement('span');grade.className='grade';grade.textContent=g.grade;let d=document.createElement('button');d.className='x';d.textContent='×';d.onclick=()=>{goals.splice(i,1);write('goals',goals);renderGoals()};el.append(tx,grade,d);box.append(el)})}$('goalForm').onsubmit=e=>{e.preventDefault();goals.push({subject:$('goalSubject').value.trim(),grade:$('goalGrade').value});write('goals',goals);e.target.reset();renderGoals()};renderGoals();
+
+// Study materials: concise original revision notes
+const guides={
+'Mathematics':[
+['Number','Use BIDMAS for order of operations. Convert between fractions, decimals and percentages. For percentage change, find the multiplier: increase by 15% means ×1.15; decrease by 15% means ×0.85.'],
+['Algebra','Collect like terms, expand brackets by multiplying every term, and factorise by taking out a common factor. Solve equations by doing the same operation to both sides.'],
+['Ratio and proportion','Simplify ratios by dividing every part by the same number. For direct proportion, y = kx. Find k using a known pair of values.'],
+['Geometry','Angles on a straight line total 180°, around a point total 360°, and angles in a triangle total 180°. Use Pythagoras only for right-angled triangles.'],
+['Statistics','Mean = total ÷ number of values. Median is the middle value when ordered. Mode is most common. Range = highest − lowest.']
+],
+'Biology':[
+['Cells','Animal and plant cells contain a nucleus, cytoplasm, cell membrane, mitochondria and ribosomes. Plant cells also have a cellulose cell wall, chloroplasts and a permanent vacuole.'],
+['Transport','Diffusion is net movement from high to low concentration. Osmosis is water movement through a partially permeable membrane. Active transport moves substances against a concentration gradient using energy.'],
+['Enzymes','Enzymes are biological catalysts. Each has an active site. Temperature and pH affect their activity; extreme conditions can change the active site and denature the enzyme.'],
+['Photosynthesis','Word equation: carbon dioxide + water → glucose + oxygen. Light energy is absorbed by chlorophyll. Light intensity, carbon dioxide and temperature can be limiting factors.'],
+['Inheritance','DNA contains genes. Different versions of a gene are alleles. In a simple dominant/recessive cross, a dominant allele is expressed if at least one copy is present.']
+],
+'Chemistry':[
+['Atomic structure','Atoms contain protons and neutrons in the nucleus, with electrons in shells. Atomic number = number of protons. Mass number = protons + neutrons.'],
+['Bonding','Ionic bonding involves electron transfer and attraction between oppositely charged ions. Covalent bonding involves shared pairs of electrons. Metals have positive ions and delocalised electrons.'],
+['Acids','Acids produce H+ ions in water. Neutralisation: acid + base → salt + water. Acid + metal → salt + hydrogen. Acid + carbonate → salt + water + carbon dioxide.'],
+['Rates of reaction','Increasing temperature, concentration, pressure for gases, or surface area usually increases collision frequency or energy and can increase reaction rate. Catalysts provide an alternative pathway with lower activation energy.'],
+['Quantitative chemistry','Relative formula mass is the sum of relative atomic masses. Moles = mass ÷ relative formula mass. Always show units and working.']
+],
+'Physics':[
+['Energy','Energy is transferred between stores. Gravitational potential energy change = mass × gravitational field strength × height. Kinetic energy = ½ × mass × speed².'],
+['Electricity','Current is rate of flow of charge. Potential difference is energy transferred per unit charge. V = I × R. In series, current is the same; in parallel, potential difference is the same across branches.'],
+['Forces','Resultant force = mass × acceleration. Weight = mass × gravitational field strength. Balanced forces mean no change in velocity.'],
+['Waves','Wave speed = frequency × wavelength. Transverse waves vibrate perpendicular to travel; longitudinal waves vibrate parallel to travel.'],
+['Particle model','Density = mass ÷ volume. Heating can increase particle kinetic energy. Changes of state happen when energy is transferred.']
+],
+'English Language':[
+['Reading analysis','Choose short quotations, identify a precise method, analyse individual words, and explain the effect on the reader. Avoid simply retelling the text.'],
+['Inference','Support each inference with evidence. Explain what a detail suggests rather than only stating what is directly visible.'],
+['Structure','Track how focus, viewpoint, pace and setting change from the beginning to the end. Explain why the writer may have made each choice.'],
+['Transactional writing','Match form, audience and purpose. Use a clear opening, developed paragraphs, varied sentences and a deliberate ending. Check spelling and punctuation.'],
+['Creative writing','Plan a clear moment or viewpoint. Use sensory detail selectively, precise verbs and varied sentence lengths. Leave time to proofread.']
+],
+'History':[
+['Causation','Explain how factors led to an event. Develop chains of reasoning: factor → consequence → wider impact. Avoid listing causes without explaining links.'],
+['Sources','Consider content, provenance and context. Explain what a source reveals and why its origin may affect its usefulness.'],
+['Interpretations','Identify the main argument, support it with evidence, and explain why historians may reach different conclusions.'],
+['Change and continuity','Compare what changed with what stayed similar across the period. Use precise examples and dates where relevant.']
+],
+'Geography':[
+['Tectonic hazards','Explain causes using plate movement and processes. Compare impacts on people, the economy and the environment, and consider differences in vulnerability.'],
+['Weather hazards','Describe the formation and movement of air masses or storms. Link physical processes to impacts and responses.'],
+['Urban issues','Consider migration, housing, transport, employment and inequality. Use named examples only when you can explain accurate detail.'],
+['Fieldwork','State the question, sampling method, data collection, presentation and conclusion. Evaluate reliability, bias and improvements.']
+],
+'Computer Science':[
+['Data representation','Binary uses base 2. Convert denary by place values. A byte is 8 bits. Images use pixels and colour depth; sound uses sample rate and bit depth.'],
+['Networks','A LAN covers a limited area; a WAN covers a larger area. Routers direct data between networks. Protocols define communication rules.'],
+['Cyber security','Threats include malware, phishing and unauthorised access. Defences include strong authentication, updates, firewalls and backups.'],
+['Algorithms','Trace variables carefully. Selection makes decisions, iteration repeats instructions, and sequence runs instructions in order. Test normal, boundary and erroneous data.']
+],
+'English Literature':[
+['Quotation learning','Learn a small number of short, flexible quotations for each character and theme. Analyse individual words and connect them to the writer’s message.'],
+['Poetry comparison','Compare the poets’ ideas and methods throughout your answer. Discuss language, structure and form, using precise evidence from both poems.'],
+['Context','Use relevant context to deepen an interpretation. Link context to the writer’s choices rather than adding unrelated historical facts.']
+],
+'Religious Studies':[
+['Developed arguments','Make a point, explain it, support it with a religious teaching or example, then link it to the question.'],
+['Different viewpoints','Explain more than one perspective fairly. For evaluation, weigh reasons and reach a justified conclusion.'],
+['Key terms','Learn accurate definitions of core beliefs, practices and ethical concepts from your chosen specification.']
+],
+'Business':[
+['Business objectives','Objectives give a business direction. They may include survival, profit, growth, market share or customer satisfaction.'],
+['Marketing mix','The 4Ps are product, price, place and promotion. Explain how each decision suits the target market.'],
+['Finance','Revenue = price × quantity sold. Profit = total revenue − total costs. Cash flow tracks money entering and leaving a business.']
+],
+'French / Spanish':[
+['Present tense','Learn the infinitive and regular endings for -er/-ir/-re verbs in French or -ar/-er/-ir verbs in Spanish.'],
+['Past and future','Practise common past and future structures, time phrases and irregular verbs. Check subject-verb agreement.'],
+['Speaking and writing','Prepare flexible opinions with reasons, examples and contrasting phrases. Use more than one tense accurately.']
+]
+};
+function showGuide(){const subject=$('materialSubject').value, box=$('materialContent');box.innerHTML='';(guides[subject]||[]).forEach(([title,body])=>{const el=document.createElement('div');el.className='item';el.style.display='block';const h=document.createElement('strong');h.textContent=title;const p=document.createElement('p');p.className='muted';p.textContent=body;el.append(h,p);box.append(el)})}
+$('loadMaterial').onclick=showGuide;showGuide();
+
+// SATs maths mini quiz
+const satsQuestions=[
+['What is 3/4 of 28?',['7','14','21','24'],2,'28 ÷ 4 = 7, then 7 × 3 = 21.'],
+['Calculate 456 + 278.',['724','734','744','754'],1,'456 + 278 = 734.'],
+['What is 25% of 360?',['45','60','90','120'],2,'25% is one quarter; 360 ÷ 4 = 90.'],
+['A rectangle is 9 cm long and 4 cm wide. What is its area?',['13 cm²','26 cm²','36 cm²','72 cm²'],2,'Area = length × width = 9 × 4 = 36 cm².'],
+['What is 2.4 × 10?',['2.4','12.4','24','240'],2,'Multiplying by 10 moves each digit one place to the left in place value.'],
+['Simplify the ratio 18:24.',['2:3','3:4','4:5','6:8'],1,'Divide both parts by 6 to get 3:4.'],
+['What is the mean of 4, 6, 8 and 10?',['6','7','8','9'],1,'The total is 28; 28 ÷ 4 = 7.'],
+['A journey is 150 km and takes 3 hours. What is the average speed?',['30 km/h','45 km/h','50 km/h','60 km/h'],2,'Speed = distance ÷ time = 150 ÷ 3 = 50 km/h.'],
+['What is 1.25 as a fraction?',['1/4','5/4','3/2','2/5'],1,'1.25 = 125/100 = 5/4.'],
+['Two angles on a straight line are 127° and x°. Find x.',['43°','53°','63°','73°'],1,'Angles on a straight line total 180°, so x = 53°.']
+];
+let smi=0,sms=0,smAnswered=false;
+function drawSats(){const q=satsQuestions[smi];$('satsMathQuestion').textContent='Question '+(smi+1)+' of '+satsQuestions.length+' · '+q[0];$('satsMathAnswers').innerHTML='';$('satsMathFeedback').textContent='';smAnswered=false;q[1].forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(smAnswered)return;smAnswered=true;if(i===q[2]){sms++;b.classList.add('correct');$('satsMathFeedback').textContent='Correct — '+q[3]}else{b.classList.add('wrong');$('satsMathAnswers').children[q[2]].classList.add('correct');$('satsMathFeedback').textContent='Not quite — '+q[3]}$('satsMathScore').textContent=sms+' correct so far'};$('satsMathAnswers').append(b)})}
+$('satsMathNext').onclick=()=>{if(!smAnswered){$('satsMathFeedback').textContent='Choose an answer first';return}if(smi===satsQuestions.length-1){$('satsMathFeedback').textContent='Mini test complete — '+sms+' / '+satsQuestions.length+' correct';return}smi++;drawSats()};
+$('satsMathReset').onclick=()=>{smi=0;sms=0;$('satsMathScore').textContent='0 correct';drawSats()};drawSats();
+$('satsEnglishQ').textContent='Read this sentence: “The old gate groaned as the wind pushed it open.” What does the verb “groaned” suggest about the gate and the atmosphere?';
+
+// Original question bank for generated worksheets
+const paperBank={
+'Mathematics':[
+['Solve 5x − 7 = 28. Show your working.',3,'x = 7; add 7 then divide by 5.'],
+['Expand and simplify 3(2x + 4) − 5x.',2,'6x + 12 − 5x = x + 12.'],
+['A coat costs £80 and is reduced by 15%. Calculate the sale price.',3,'15% of 80 = £12; sale price = £68.'],
+['A right-angled triangle has shorter sides 6 cm and 8 cm. Find the hypotenuse.',3,'Using Pythagoras: √(6² + 8²) = 10 cm.'],
+['The ratio of red to blue counters is 3:5. There are 40 counters. How many are blue?',3,'8 parts = 40, one part = 5; blue = 25.'],
+['Find the mean of 7, 9, 10, 12 and 17.',2,'Total 55; mean 11.'],
+['A car travels 126 km in 1.5 hours. Find its average speed.',2,'126 ÷ 1.5 = 84 km/h.'],
+['Factorise 6x² + 9x.',2,'3x(2x + 3).'],
+['A circle has radius 5 cm. Write the exact circumference in terms of π.',2,'Circumference = 2πr = 10π cm.'],
+['Solve the simultaneous equations x + y = 11 and x − y = 3.',4,'Add equations: 2x = 14, x = 7 and y = 4.']
+],
+'Biology':[
+['Describe three differences between plant and animal cells.',3,'Plant cells have a cell wall, chloroplasts and a large permanent vacuole.'],
+['Explain how the small intestine is adapted for absorption.',4,'Large surface area, thin wall, good blood supply and transport mechanisms.'],
+['Describe the role of enzymes in digestion.',3,'Enzymes are catalysts that break large insoluble molecules into smaller soluble molecules.'],
+['Explain why the rate of photosynthesis may increase when light intensity increases.',3,'Light provides energy; more light can increase the rate until another factor becomes limiting.'],
+['Describe how vaccination helps protect a population.',4,'It stimulates an immune response and memory cells, helping faster antibody production on later exposure.'],
+['Explain the difference between aerobic and anaerobic respiration.',4,'Aerobic uses oxygen and releases more energy; anaerobic occurs without oxygen and releases less.'],
+['What is meant by a mutation? Give one possible effect.',2,'A change in DNA; it may have no effect, be harmful or occasionally beneficial.'],
+['Describe how water moves into a root hair cell by osmosis.',3,'Water moves through a partially permeable membrane from a dilute solution to a more concentrated cell solution.']
+],
+'Chemistry':[
+['Describe the structure of an atom, including the relative charges of its particles.',3,'Protons +1 and neutrons 0 in nucleus; electrons −1 in shells.'],
+['Explain why ionic compounds often have high melting points.',3,'Strong electrostatic attractions between oppositely charged ions require lots of energy to overcome.'],
+['Write a word equation for hydrochloric acid reacting with magnesium.',2,'Hydrochloric acid + magnesium → magnesium chloride + hydrogen.'],
+['Explain how increasing temperature can increase reaction rate.',3,'Particles have more kinetic energy; collisions are more frequent and a greater fraction exceed activation energy.'],
+['Calculate the relative formula mass of MgO. (Mg = 24, O = 16)',2,'24 + 16 = 40.'],
+['Describe how to test for hydrogen gas.',2,'A lit splint produces a squeaky pop.'],
+['Explain why graphite conducts electricity but diamond does not.',3,'Graphite has delocalised electrons that can move; diamond has no free electrons.'],
+['What is the difference between an element and a compound?',2,'An element contains one type of atom; a compound contains two or more elements chemically bonded.']
+],
+'Physics':[
+['A cyclist travels 180 m in 12 s. Calculate the average speed.',2,'Speed = 180 ÷ 12 = 15 m/s.'],
+['State the equation linking force, mass and acceleration.',1,'F = ma.'],
+['A 12 V battery is connected to a 4 Ω resistor. Calculate the current.',2,'I = V/R = 12/4 = 3 A.'],
+['Explain why insulation reduces energy transfer by heating.',3,'It reduces conduction and/or convection; trapped air and low-conductivity materials reduce transfer.'],
+['Describe the difference between transverse and longitudinal waves.',2,'Transverse vibrations are perpendicular; longitudinal vibrations are parallel to direction of travel.'],
+['A 2 kg object is lifted 3 m. Calculate its gain in GPE using g = 10 N/kg.',2,'GPE = mgh = 2 × 10 × 3 = 60 J.'],
+['Explain why a fuse is used in an electrical plug.',2,'It melts if current is too high, breaking the circuit and helping prevent overheating.'],
+['State two ways to increase the induced potential difference in a generator.',2,'Move the magnet/coil faster or use a stronger magnetic field.']
+],
+'English Language':[
+['Write a descriptive paragraph about a storm approaching a town. Use sensory detail and varied sentence lengths.',6,'Credit precise vocabulary, imagery, structure and accurate punctuation.'],
+['Explain how a writer creates tension in a short extract. Use a quotation and analyse a language choice.',6,'Use evidence, identify a method, zoom in on words and explain reader effect.'],
+['Write a formal letter to your local council arguing for more green spaces.',8,'Clear viewpoint, audience awareness, developed arguments, persuasive methods and accurate writing.'],
+['How does the writer use structure to guide the reader through a text?',6,'Discuss shifts in focus, pace, viewpoint or setting with evidence.'],
+['Summarise two differences between the viewpoints presented in a text.',4,'Select concise, relevant evidence and explain the contrast.']
+],
+'History':[
+['Explain two reasons why an event or development happened in the period you have studied.',8,'Develop two clear causal explanations with accurate supporting knowledge.'],
+['How useful is a contemporary source for investigating its historical context?',8,'Use content, provenance, context and own knowledge to assess usefulness.'],
+['Explain one way life changed and one way it stayed the same across a period you have studied.',8,'Support change and continuity with precise examples.'],
+['Why might two historians reach different interpretations of the same event?',6,'Consider evidence selected, context, perspective and purpose.']
+],
+'Geography':[
+['Explain how tectonic plate movement can cause an earthquake.',4,'Stress builds as plates move; sudden slip releases energy as seismic waves.'],
+['Assess how the impacts of a natural hazard can vary between places.',6,'Compare exposure, wealth, preparedness, governance and vulnerability.'],
+['Describe one method used to collect data during geographical fieldwork.',3,'Name the method, explain the steps and state what data it produces.'],
+['Explain two challenges faced by people living in rapidly growing cities.',4,'Examples include housing pressure, congestion, pollution and service demand.']
+],
+'Computer Science':[
+['Convert the denary number 13 into 8-bit binary.',2,'00001101.'],
+['Explain the difference between RAM and ROM.',3,'RAM is volatile working memory; ROM is non-volatile and stores start-up instructions.'],
+['Describe how a phishing attack may trick a user.',3,'A deceptive message impersonates a trusted source and persuades a user to reveal information or click a harmful link.'],
+['Explain the purpose of iteration in an algorithm.',2,'It repeats a set of instructions, often while a condition is true or for a set number of times.']
+]
+};
+paperBank['Mathematics'] = paperBank['Mathematics'].concat([
+['A bag contains 5 red, 3 blue and 2 green counters. Find the probability of not choosing blue.',2,'7/10.'],
+['Make y the subject of the formula x = 3y + 8.',2,'y = (x − 8)/3.'],
+['A scale drawing uses 1 cm to represent 4 m. A wall is 7.5 cm on the drawing. Find its real length.',2,'7.5 × 4 = 30 m.']
+]);
+paperBank['English Literature']=[
+['How does Shakespeare present ambition in a play you have studied? Use a short quotation and analyse it.',6,'Make a clear point, use a relevant quotation, analyse language and connect to the wider message.'],
+['How is a character presented as changing across the text?',6,'Track the character across the beginning, middle and end with precise evidence.'],
+['Compare how two poems present power or conflict.',8,'Compare ideas and methods, using evidence from both poems throughout.']
+];
+paperBank['Religious Studies']=[
+['Explain two religious beliefs about the nature of God from your chosen course.',4,'Give two accurate beliefs and develop each with explanation or teaching.'],
+['Explain two reasons why a religious believer might support helping people in need.',4,'Develop two reasons, linking to beliefs, teachings or practices.'],
+['“People should always forgive others.” Evaluate this statement.',12,'Present arguments on both sides, use religious and non-religious reasoning, and reach a justified conclusion.']
+];
+paperBank['Business']=[
+['Explain one advantage and one disadvantage of a business using social media promotion.',4,'Advantages may include reach and low cost; disadvantages may include time, negative comments or uncertain results.'],
+['A product sells for £12 and 150 units are sold. Calculate revenue.',2,'£12 × 150 = £1,800.'],
+['Explain how market research can help a business make decisions.',4,'It identifies customer needs, demand, competitors and can reduce uncertainty.']
+];
+paperBank['French / Spanish']=[
+['Write 4–5 sentences about your school, including an opinion and a reason.',5,'Credit relevant vocabulary, accurate grammar, opinions and reasons.'],
+['Translate a short paragraph about your weekend into English using the tenses accurately.',5,'Award for accurate meaning and tense recognition.'],
+['Prepare an answer about future plans using a future tense and two details.',5,'Use a future construction accurately and include developed details.']
+];
+const satsPaperBank=[
+['Calculate 3,456 + 2,789. Show a written method.',2,'6,245.'],
+['Calculate 8,004 − 2,675. Show your method.',2,'5,329.'],
+['Find 3/5 of 45.',2,'45 ÷ 5 × 3 = 27.'],
+['A book costs £7.80. How much do 4 books cost?',2,'£31.20.'],
+['A rectangle measures 12 cm by 7 cm. Find its perimeter and area.',3,'Perimeter 38 cm; area 84 cm².'],
+['A train travels 210 km in 3 hours. Find its average speed.',2,'70 km/h.'],
+['Write 0.375 as a fraction in its simplest form.',2,'3/8.'],
+['A recipe for 4 people uses 300 g of flour. How much is needed for 6 people?',2,'450 g.'],
+['A box has 4 yellow, 5 red and 1 blue counter. Find the probability of picking red.',2,'5/10 = 1/2.'],
+['A shape has angles 90°, 110° and 85°. Find the fourth angle in the quadrilateral.',2,'75°, because the total is 360°.'],
+['Round 68,749 to the nearest thousand.',1,'69,000.'],
+['A film starts at 18:35 and lasts 1 hour 48 minutes. When does it finish?',2,'20:23.']
+];
+let currentPaper=[];
+function generatePaper(){
+ const subject=$('paperSubject').value, level=$('paperLevel').value, count=Number($('paperCount').value), bank=level==='sats'?satsPaperBank:(paperBank[subject]||paperBank['Mathematics']);
+ currentPaper=Array.from({length:count},(_,i)=>bank[i%bank.length]);
+ const out=$('paperOutput');out.innerHTML='';
+ const title=document.createElement('h2');title.textContent=$('paperTitle').value.trim()||'StudyMate practice paper';out.append(title);
+ const meta=document.createElement('p');meta.className='small';meta.textContent=(level==='sats'?'KS2 SATs-style':'GCSE-style')+' · '+subject+' · '+count+' questions · Total marks: '+currentPaper.reduce((a,q)=>a+q[1],0);out.append(meta);
+ const name=document.createElement('p');name.textContent='Name: ____________________________________    Date: ______________';out.append(name);
+ currentPaper.forEach((q,i)=>{const wrap=document.createElement('div');wrap.className='item';wrap.style.display='block';const h=document.createElement('strong');h.textContent='Question '+(i+1)+' ('+q[1]+' marks)';const p=document.createElement('p');p.textContent=q[0];const area=document.createElement('div');area.style.cssText='height:110px;border-bottom:1px solid #53617e;margin:10px 0 4px;white-space:pre-line';area.textContent='Write your answer here';wrap.append(h,p,area);out.append(wrap)});
+ $('markScheme').style.display='none';$('markScheme').innerHTML='';$('showMarkScheme').textContent='Show mark scheme';
+}
+$('generatePaper').onclick=generatePaper;
+$('showMarkScheme').onclick=()=>{if(!currentPaper.length){alert('Generate a paper first');return}const box=$('markScheme');box.innerHTML='';const h=document.createElement('h3');h.textContent='Mark scheme and indicative answers';box.append(h);currentPaper.forEach((q,i)=>{const p=document.createElement('p');p.textContent='Q'+(i+1)+': '+q[2]+' ('+q[1]+' marks)';box.append(p)});box.style.display=box.style.display==='none'?'grid':'none';$('showMarkScheme').textContent=box.style.display==='none'?'Show mark scheme':'Hide mark scheme'};
+$('printPaper').onclick=()=>{if(!currentPaper.length){alert('Generate a paper first');return}const scheme=$('markScheme').style.display!=='none';const win=window.open('','_blank');if(!win){alert('Allow pop-ups to print your paper');return}win.document.write('<html><head><title>StudyMate practice paper</title><style>body{font:14px Arial;margin:30px;color:#111}h1{font-size:22px} .q{margin:24px 0;page-break-inside:avoid}.space{height:105px;border-bottom:1px solid #aaa}small{color:#444}</style></head><body><h1>'+($('paperTitle').value||'StudyMate practice paper')+'</h1><p>'+ $('paperLevel').value.toUpperCase()+' · '+$('paperSubject').value+' · '+currentPaper.length+' questions</p><p>Name: __________________________ Date: __________</p>'+currentPaper.map((q,i)=>'<div class="q"><b>Question '+(i+1)+' ('+q[1]+' marks)</b><p>'+q[0]+'</p><div class="space"></div></div>').join('')+(scheme?'<h2>Mark scheme</h2>'+currentPaper.map((q,i)=>'<p>Q'+(i+1)+': '+q[2]+'</p>').join(''):'')+'</body></html>');win.document.close();win.focus();win.print()};
+
+</script></body></html>
